@@ -1,0 +1,12 @@
+# Import and review a Yale Custom 2.0 EAD in ArchivesSpace
+
+These steps follow test imports into Yale's test ArchivesSpace 3.3.1. Merging an addition into an existing Resource, and placing additions in more than one destination, have yet to be confirmed with the current version of these tools, so take particular care with those steps.
+
+1. [Generate the import EAD](generating-archivesspace-import-ead.md), read its report, and [preview the prepared file](validating-archivesspace-ead.md). Keep its collection name and call number to hand. If this is an addition, the newly imported Resource needs an identifier of its own. When the destination already uses the call number, leave **Call number** blank in the CSV; a distinct placeholder will be supplied and listed in the report.
+2. In the ArchivesSpace repository where the collection belongs, choose **Repository Settings > Background Jobs > Create Jobs > Import Data**. Under **Import Type**, choose **EAD**.
+3. Choose **+ Add file**, select the reviewed `<name>-aspace-ready.xml`, check that the filename shown is the one you expect, and choose **Start Job**.
+4. Read the job result. If the job failed, use its log to find the problem before you try again. If it succeeded, open the new Resource and compare its hierarchy, titles, dates, Series Numbers, notes and containers with the preview. Review the placeholders the report listed and complete the Resource description as needed. The Resource and its components are marked for internal use in the EAD, so review the publication settings in ArchivesSpace.
+
+If you are adding to an existing collection, open the **destination Resource you intend to keep**. Choose **Merge**, select the Resource you just imported as the source, and check both records before confirming. The merge removes the source Resource and appends its top-level components to the destination. If the addition stays a new series, check its position among the top-level components. If it belongs inside an existing series, move the new subtree under its intended parent and compare the order with the prepared tree.
+
+Finally, look at the component's container link in **Manage Top Containers**. Two records can show the same box number, so compare their identifiers, barcodes, locations and component links before making any separate decision to consolidate them. Yale Custom 2.0 leaves barcodes and locations out of the import EAD, so if the original source has a barcode, use it as your reference during this review.
