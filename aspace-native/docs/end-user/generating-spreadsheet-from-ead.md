@@ -23,4 +23,4 @@ Use [Check a native CSV or EAD in oXygen](using-oxygen-for-validation.md) to rea
 
 ## Using rows for a new load
 
-The CSV is a view; loading is a separate step. To load selected rows, set their Resource identification and relative hierarchy, and leave Ref IDs blank so that new ones are assigned. Set the publication and restriction flags for the intended records: in ArchivesSpace 3.3.1, `1` in those archival object columns means true and a blank cell means false. Then follow [Preparing and loading a native spreadsheet](archivesspace-bulk-ao-import-field-guide.md), including **Only validate** on the final sheet and location.
+The CSV is a view; loading is a separate step. To load selected rows, set their Resource identification and relative hierarchy, and leave Ref IDs blank so that new ones are assigned. Set the publication and restriction flags for the intended records: in ArchivesSpace 3.3.1, `1` in those archival object columns means true and a blank cell means false. Then follow [Prepare and load a native spreadsheet](archivesspace-bulk-ao-import-field-guide.md), including **Only validate** on the final sheet and location.

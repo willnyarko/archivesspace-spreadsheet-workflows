@@ -1,13 +1,6 @@
-# Place new records with the ASpace native hierarchy column
+# Place new records with the hierarchy column of the ArchivesSpace native spreadsheet
 
-- **Owner:** Will Nyarko
-- **Date(s):**
-  - Created: 2026-11-01
-  - Updated: 2026-11-04
-- **Description:** How the load location and the hierarchy value place new archival objects in a Resource, shown through three outcomes.
-- **Status:**
-  - State: draft
-  - Visibility: internal
+**Date updated:** 2026-12-07
 
 ## Choose the loading location
 
@@ -17,23 +10,29 @@ For the rows that follow, read down the sheet. With Correspondence selected, a s
 
 Use `level` for the kind of record, such as series or file. Use `hierarchy` and row order for its position in the intellectual arrangement. Use the container columns for its physical housing. One file-level record may describe several folders.
 
-1. Identify the parent you want the audience to see in the finding aid.
+1. Decide which existing record will be the parent of the new records in the finding aid.
 2. Open the intended Resource or component in **Edit**. Check the highlighted row and the address. A [selected Resource](../assets/select-resource-component.jpeg) ends in `#tree::resource_[ID]`. A [selected component](../assets/select-lower-component.jpeg) ends in `#tree::archival_object_[ID]`.
 3. Choose **Load via Spreadsheet** at that location. Use **Only validate** on the sheet there. After loading, read the row messages and expand the intended parent in the Resource tree. Check the titles beneath it and the order of its children. A completed job can still place valid rows under a different parent than you intended. The native loader creates additional objects each time successfully loaded rows are submitted.
 
-The scenarios below show a new collection, an addition in one place and an addition in several places. Compare more than one way to reach the same intended arrangement.
+The scenarios below show:
+
+1. a new collection,
+2. an addition to that collection in one place, and
+3. an addition to that same collection in several places.
+
+The second and third scenarios each show more than one way to reach the same end goal or arrangement.
 
 ## Scenarios
 
-### Scenario 1: New Records for New Collection
+### Scenario 1: Adding records to a new collection
 
 #### Background context
 
-The **Rosina Offeibea papers** is a *new collection*, by which we mean that it is not yet a fully published collection in ArchivesSpace. The processing archivist and/or archives assistant have arranged and described it enough, and are ready to bring this new collection into ArchivesSpace.
+The **Rosina Offeibea papers** is a *new collection*. Its Resource record is in ArchivesSpace, and the processing archivist or archives assistant has arranged and described the collection and is ready to add its archival objects.
 
 #### Overview of approach
 
-Because this is a new collection and there is no component beyond the resource component itself, we will need just one load location and one spreadsheet. Because there is no archival object we will use "1" for each of the series-level AO `hierarchy` columns. The 'files' will be 2s. A single row can be used for the title split across three folders in the first box. There is no need to create three different file-level AO rows to represent the three folders for that title.
+This collection has no archival objects in ArchivesSpace yet: loading one spreadsheet at the Resource would be enough. Each series row would take `hierarchy` 1 and each file row would take 2. A title split across three folders in the first box needs only one file-level row.
 
 #### Goal
 
@@ -47,11 +46,11 @@ Rosina Offeibea papers (Collection)                                             
     └── Organizations and conferences (file), 1979-03-12     [Box 2, Folder 2]    (new)
 ```
 
-The collection is arranged in two series: `Correspondence` and `Subject files`. It has a total of **2 boxes** containing **6 folders**. `Box 1` contains **4 folders** across **2 titles**: `Incoming letters` and `Outgoing letters`. `Box 2` has **2 folders** for **2 titles**: `Research topics` and `Organizations and conferences`, each folder mapping to exactly one title. Each of these AOs also has date metadata in various forms: each series AO and a couple of file-level AOs show a `YYYY-YYYY` year-as-date range, one file-level AO shows a `YYYY-MM-DD` certainty, and the remaining file-level AO has defined uncertainty in the form of "undated." 
+The collection is arranged in two series: `Correspondence` and `Subject files`. It has a total of **2 boxes** containing **6 folders**. `Box 1` contains **4 folders** across **2 titles**: `Incoming letters` and `Outgoing letters`. `Box 2` has **2 folders** for **2 titles**: `Research topics` and `Organizations and conferences`, each folder mapping to exactly one title. Each of these archival objects also has a date: the two series and two of the files have year ranges (`YYYY-YYYY`), one file has a full date (`YYYY-MM-DD`), and the remaining file is undated.
 
 #### ArchivesSpace tasks
 
-They take care of the initial ArchivesSpace requirement by creating the Resource record and filling the record out with minimal collection-level metadata:
+Create the Resource record first, with minimal collection-level metadata:
 
 - **Title:** Rosina Offeibea papers
 - **Level of Description:** Collection
@@ -59,9 +58,11 @@ They take care of the initial ArchivesSpace requirement by creating the Resource
 - **EAD ID:** beinecke.rosina
 - **Resource URI:** /repositories/11/resources/13862
 
+ArchivesSpace assigns the Resource URI when the record is saved; this example uses /repositories/11/resources/13862.
+
 #### Spreadsheet tasks
 
-The hierarchy columns will start at `1` for all series and be `2` for all the files:
+In the `hierarchy` column, every series is `1` and every file is `2`:
 
 | `ead` | `hierarchy` | `level` | `title` | `dates_label` | `begin` | `end` | `date_type` | `expression` | `cont_instance_type` | `type_1` | `indicator_1` | `type_2` | `indicator_2` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -75,42 +76,44 @@ The hierarchy columns will start at `1` for all series and be `2` for all the fi
 
 #### Load location
 
-- (1) the Resource.
+- the Resource.
 
-### Scenario 2: New Records for Existing Collection Going in at One Place
+### Scenario 2: Adding records to an existing collection at one place
 
 #### Background context
 
-A staff member recently ran into some unprocessed material which happens to be related to the Offeibea collection. Fortunately, all the material will fall neatly under a new series. The archives assistant for this work has noticed that the series two's date shows just "1979-1982" even though "Research topics" is "undated". This is not something that needs the spreadsheet even as preparations are being made to use the spreadsheet for the bulk importation.
+A staff member has found unprocessed material related to the Offeibea papers; the archivist in charge of processing the newly found material has decided that all of it will form a new series. While preparing the spreadsheet, the archives assistant notices that the date of Series II reads only "1979-1982", although "Research topics" is undated. That date can be corrected directly in ArchivesSpace; the spreadsheet only adds new records.
 
 #### Overview of approach
 
-The update for series two AO is simple: put "1979-1982 and undated" in the `Date Expression` field. All the new records for series three go in at a 'single' place. By the end, the record hierarchy should look like below.
+The Series II correction is one change: its date **Expression** becomes "1979-1982 and undated". Series III and everything in it go in at a single place. When both are done, the hierarchy looks like this:
 
 #### Goal
 
+Records marked *existing* are already in ArchivesSpace; records marked *new* are added by the spreadsheet.
+
 ```
-Rosina Offeibea papers (Collection)                                               (must already be in ArchivesSpace)
-├── Series I: Correspondence (series), 1968-1976                                  (must already be in ArchivesSpace)
-│   ├── Incoming letters (file), 1968-1974                   [Box 1, Folder 1]    (must already be in ArchivesSpace)
-│   └── Outgoing letters (file), 1969-1976                   [Box 1, Folder 2-4]  (must already be in ArchivesSpace)
-├── Series II: Subject files (series), 1979-1982 and undated                      (must already be in ArchivesSpace, including date expression update)
-│   ├── Research topics (file), undated                      [Box 2, Folder 1]    (must already be in ArchivesSpace)
-│   └── Organizations and conferences (file), 1979-03-12     [Box 2, Folder 2]    (must already be in ArchivesSpace)
-└── Series III: Teaching Materials (series), 1980-1995                            (new)
-    ├── Teaching diaries (subseries), 1980-1995                                   (new)
-    │   ├── Keta school boys (file), 1980-1995               [Box 3, Folder 1]    (new)
-    │   └── Nogokpo youth (file), 1990                       [Box 3, Folder 2]    (new)
-    └── Comic books drafts (subseries), 1990-1995                                 (new)
-        ├── Student artwork (file), 1991-1994                [Box 3, Folder 3]    (new)
-        └── Adaemone nhoma lecture notes (file), 1990-1995   [Box 3, Folder 4]    (new)
+Rosina Offeibea papers (Collection)                                                 (existing)
+├── Series I: Correspondence (series), 1968-1976                                    (existing)
+│   ├── Incoming letters (file), 1968-1974                   [Box 1, Folder 1]      (existing)
+│   └── Outgoing letters (file), 1969-1976                   [Box 1, Folder 2-4]    (existing)
+├── Series II: Subject files (series), 1979-1982 and undated                        (existing, date corrected)
+│   ├── Research topics (file), undated                      [Box 2, Folder 1]      (existing)
+│   └── Organizations and conferences (file), 1979-03-12     [Box 2, Folder 2]      (existing)
+└── Series III: Teaching Materials (series), 1980-1995                              (new)
+    ├── Teaching diaries (subseries), 1980-1995                                     (new)
+    │   ├── Keta school boys (file), 1980-1995               [Box 3, Folder 1]      (new)
+    │   └── Nogokpo youth (file), 1990                       [Box 3, Folder 2]      (new)
+    └── Comic books drafts (subseries), 1990-1995                                   (new)
+        ├── Student artwork (file), 1991-1994                [Box 3, Folder 3]      (new)
+        └── Adaemone nhoma lecture notes (file), 1990-1995   [Box 3, Folder 4]      (new)
 ```
 
 #### Approach 1: One spreadsheet, one load
 
-##### Overview of approach
+##### How it works
 
-Series III is described entirely in the spreadsheet. The hierarchy column numbers will do the arranging of the archival objects: 1 for the series, 2 for each subseries, 3 for each file. Load the sheet at the Resource and the whole of Series III appears in ArchivesSpace already nested.
+Series III is described entirely in the spreadsheet, and its arrangement comes from the `hierarchy` values: 1 for the series, 2 for each subseries, 3 for each file. Load the sheet at the Resource and the whole of Series III appears in ArchivesSpace already nested.
 
 ##### Spreadsheet tasks
 
@@ -131,14 +134,14 @@ After loading the spreadsheet, check in the tree that Series III, its two subser
 
 ##### Load location
 
-- (1) the Resource, or
-- (2) an existing series (Series I or Series II).
+- the Resource, or
+- Series I or Series II, which places Series III beside it as a sibling.
 
 #### Approach 2: One spreadsheet, then move records in ArchivesSpace
 
-##### Overview of approach
+##### How it works
 
-One spreadsheet holds seven rows for Series III, but every row will have a `hierarchy` value of 1. Loading this at the Resource location will place all the seven records at the same level, directly under the Resource. The nesting will be accomplished by using the `Reorder` button to move the archival objects around. This route keeps spreadsheet decisions to make about hierarchy and nesting easy, letting ArchivesSpace be the place to handle AOs in the hierarchical tree.
+One spreadsheet holds the seven rows for Series III, and every row has a `hierarchy` value of 1. When all seven records are loaded at the Resource, they'll appear at the same level, directly under it. They can then be nested in the ArchivesSpace tree using **Enable Reorder Mode**. Using this approach, there's no need to make any complicated decisions about hierarchy in the spreadsheet; the arrangement can be made in ArchivesSpace after the spreadsheet load.
 
 ##### Spreadsheet tasks
 
@@ -159,14 +162,14 @@ After the load, the two subseries are moved under Series III in the ArchivesSpac
 
 ##### Load location
 
-- (1) the Resource, or
-- (2) an existing series (Series I or Series II).
+- the Resource, or
+- Series I or Series II, which places all seven records beside it as siblings.
 
 #### Approach 3: More than one spreadsheet
 
-##### Overview of approach
+##### How it works
 
-This involves 2 spreadsheets: the first adds the series on its own. Once Series III exists in ArchivesSpace, it can serve as the load location for a second sheet, and that changes what the numbers mean: from there, 2 is a child of Series III and 3 is a child of that child. The two subseries and four files therefore go in under the series without the sheet ever mentioning it. Between the two loads there is a point at which the first result can be checked before the rest is added.
+This approach uses two spreadsheets, and the first adds the series on its own. Once Series III exists in ArchivesSpace, that series can serve as the load location for the second sheet. Doing so changes what the numbers mean: from there, 2 becomes a child of Series III and 3 becomes a child of that child. The two subseries and four files therefore go in under the series, although the second sheet has no row for it. The first load can be checked before the second is made.
 
 ##### Spreadsheet tasks
 
@@ -195,15 +198,16 @@ After the first load, select Series III in the tree and load the second spreadsh
 
 ##### Load location
 
-- (1) the Resource, or
-- (2) an existing series (Series I or Series II).
-- (3) Load 2 location: Series III, selected after Load 1.
+- Load 1: the Resource, or Series I or Series II, which places Series III beside it as a sibling.
+- Load 2: Series III, selected after Load 1.
 
-### Scenario 3: New Records for Existing Collection Going in at More than One Place
+### Scenario 3: New records for an existing collection, loaded at several places
 
-New records go in at three different existing places at once (the Resource, Series I, Series III). This is where the multiple-loads route and the move-afterward route both apply.
+New records go in at three different existing places (the Resource, Series I, Series III). Both the multiple-load approach and the move-afterward approach apply here.
 
-The new acquisition for Rosina Offeibea is an addition to a collection that is already in ArchivesSpace. It mostly consists of computer and audiovisual media, but a sizeable chunk of it contains more correspondence and teaching related material. The archivist has decided and it has been approved by their supervisor that the correspondence series be intellectually rearranged in a manner that doesn't require recalling physical containers from offsite storage in order to rebox and refolder to fit the new materials received. Instead of file-level under correspondence, incoming and outgoing letters will become subseries to allow for an "other letters" subseries to enclose the correspondence-like part of the new acquisition. For series three, it will be an easy add of a new subseries in addition to the two that already were present. The computer and audiovisual media, which make up most of the acquisition, will form a new series four. 
+#### Background context
+
+The new acquisition is an addition to the Rosina Offeibea papers, which are already in ArchivesSpace. Most of it is computer and audiovisual media, and a substantial part is further correspondence and teaching material. The archivist has decided to rearrange the correspondence series intellectually, so that the existing boxes and folders stay as they are in offsite storage. Incoming letters and Outgoing letters change from files to subseries, and a new Other letters subseries holds the correspondence from the acquisition. Series III gains a third subseries for the teaching material. The computer and audiovisual media form a new Series IV.
 
 #### Overview of approach
 
@@ -211,45 +215,47 @@ The new records enter at three places: Series IV at the Resource, Other letters 
 
 #### Goal
 
+Records marked *existing* are already in ArchivesSpace; records marked *new* are added by spreadsheet.
+
 ```
-Rosina Offeibea papers (Collection)                                                                  (must already be in ArchivesSpace)
-├── Series I: Correspondence (series), 1968-1976                                                     (must already be in ArchivesSpace)
-│   ├── Incoming letters (subseries), 1968-1974                                 [Box 1, Folder 1]    (must already be in ArchivesSpace, including level update)
-│   ├── Outgoing letters (subseries), 1969-1976                                 [Box 1, Folder 2-4]  (must already be in ArchivesSpace, including level update)
-│   └── Other letters (subseries), 1974-1976                                                         (new)
-│       ├── Letters to and from children and grandchildren (file), 1974-1975    [Box 4, Folder 1]    (new)
-│       └── Business correspondence (file), 1975-1976                           [Box 4, Folder 2]    (new)
-├── Series II: Subject files (series), 1979-1982 and undated                                         (must already be in ArchivesSpace)
-│   ├── Research topics (file), undated                                         [Box 2, Folder 1]    (must already be in ArchivesSpace)
-│   └── Organizations and conferences (file), 1979-03-12                        [Box 2, Folder 2]    (must already be in ArchivesSpace)
-├── Series III: Teaching Materials (series), 1980-1995                                               (must already be in ArchivesSpace)
-│   ├── Teaching diaries (subseries), 1980-1995                                                      (must already be in ArchivesSpace)
-│   │   ├── Keta school boys (file), 1980-1995                                  [Box 3, Folder 1]    (must already be in ArchivesSpace)
-│   │   └── Nogokpo youth (file), 1990                                          [Box 3, Folder 2]    (must already be in ArchivesSpace)
-│   ├── Comic books drafts (subseries), 1990-1995                                                    (must already be in ArchivesSpace)
-│   │   ├── Student artwork (file), 1991-1994                                   [Box 3, Folder 3]    (must already be in ArchivesSpace)
-│   │   └── Adaemone nhoma lecture notes (file), 1990-1995                      [Box 3, Folder 4]    (must already be in ArchivesSpace)
-│   └── Course evaluation and student responses (subseries), 1980-1990                               (new)
-│       ├── Koforidua Polytechnic (file), 1980-1989                             [Box 5, Folder 1]    (new)
-│       └── University of Pantang (file), 1990                                  [Box 5, Folder 2]    (new)
-└── Series IV: Computer and Audiovisual Media (series), 1995-2013 and undated                        (new)
-    ├── Computer media and files (subseries), 2009 and undated                                       (new)
-    │   ├── Computer media (file), 2009                                         [Box 6, Folder 1]    (new)
-    │   └── Computer files (file), undated                                      [Box 6, Folder 2]    (new)
-    └── Audiovisual materials (subseries), 1995-2013                                                 (new)
-        ├── Audiocassettes (file), 1995, 2013                                                        (new)
-        │   ├── Daily Graphic interview (item), 2013                            [Box 7, Folder 1]    (new)
-        │   └── P&P recordings (item), 1995                                     [Box 7, Folder 2]    (new)
-        └── Videocassettes (file), 1999-2005                                                         (new)
-            ├── Akan drama episode (item), 1999                                 [Box 7, Folder 3]    (new)
-            └── Cinematic Rosina (item), 2005                                   [Box 7, Folder 4]    (new)
+Rosina Offeibea papers (Collection)                                                                    (existing)
+├── Series I: Correspondence (series), 1968-1976                                                       (existing)
+│   ├── Incoming letters (subseries), 1968-1974                                 [Box 1, Folder 1]      (existing, level changed)
+│   ├── Outgoing letters (subseries), 1969-1976                                 [Box 1, Folder 2-4]    (existing, level changed)
+│   └── Other letters (subseries), 1974-1976                                                           (new)
+│       ├── Letters to and from children and grandchildren (file), 1974-1975    [Box 4, Folder 1]      (new)
+│       └── Business correspondence (file), 1975-1976                           [Box 4, Folder 2]      (new)
+├── Series II: Subject files (series), 1979-1982 and undated                                           (existing)
+│   ├── Research topics (file), undated                                         [Box 2, Folder 1]      (existing)
+│   └── Organizations and conferences (file), 1979-03-12                        [Box 2, Folder 2]      (existing)
+├── Series III: Teaching Materials (series), 1980-1995                                                 (existing)
+│   ├── Teaching diaries (subseries), 1980-1995                                                        (existing)
+│   │   ├── Keta school boys (file), 1980-1995                                  [Box 3, Folder 1]      (existing)
+│   │   └── Nogokpo youth (file), 1990                                          [Box 3, Folder 2]      (existing)
+│   ├── Comic books drafts (subseries), 1990-1995                                                      (existing)
+│   │   ├── Student artwork (file), 1991-1994                                   [Box 3, Folder 3]      (existing)
+│   │   └── Adaemone nhoma lecture notes (file), 1990-1995                      [Box 3, Folder 4]      (existing)
+│   └── Course evaluation and student responses (subseries), 1980-1990                                 (new)
+│       ├── Koforidua Polytechnic (file), 1980-1989                             [Box 5, Folder 1]      (new)
+│       └── University of Pantang (file), 1990                                  [Box 5, Folder 2]      (new)
+└── Series IV: Computer and Audiovisual Media (series), 1995-2013 and undated                          (new)
+    ├── Computer media and files (subseries), 2009 and undated                                         (new)
+    │   ├── Computer media (file), 2009                                         [Box 6, Folder 1]      (new)
+    │   └── Computer files (file), undated                                      [Box 6, Folder 2]      (new)
+    └── Audiovisual materials (subseries), 1995-2013                                                   (new)
+        ├── Audiocassettes (file), 1995, 2013                                                          (new)
+        │   ├── Daily Graphic interview (item), 2013                            [Box 7, Folder 1]      (new)
+        │   └── P&P recordings (item), 1995                                     [Box 7, Folder 2]      (new)
+        └── Videocassettes (file), 1999-2005                                                           (new)
+            ├── Akan drama episode (item), 1999                                 [Box 7, Folder 3]      (new)
+            └── Cinematic Rosina (item), 2005                                   [Box 7, Folder 4]      (new)
 ```
 
 #### Approach 1: One spreadsheet, then move two records in ArchivesSpace
 
-##### Overview of approach
+##### How it works
 
-One spreadsheet carries all 17 rows. Series IV and everything beneath it are numbered 1 to 4. Other letters and Course evaluation and student responses are numbered 1 as well, with their files at 2, so each arrives as its own small tree directly under the Resource. Only those two subseries need to travel afterward, and their files go along with them.
+All 17 rows go in one spreadsheet. Series IV and everything beneath it are numbered 1 to 4. *Other letters* and *Course evaluation and student responses* are numbered 1 as well, with their files at 2, so each loads as its own small tree directly under the Resource. Afterward, only those two subseries are moved, and their files move with them.
 
 ##### Spreadsheet tasks
 
@@ -276,18 +282,18 @@ One spreadsheet carries all 17 rows. Series IV and everything beneath it are num
 
 ##### ArchivesSpace tasks
 
-After loading the spreadsheet, use the `Reorder` button to move Other letters, with its two files, under Series I, and Course evaluation and student responses, with its two files, under Series III.
+After loading the spreadsheet, use **Enable Reorder Mode** to move *Other letters*, with its two files, under Series I, and *Course evaluation and student responses*, with its two files, under Series III.
 
 ##### Load location
 
-- (1) the Resource, or
-- (2) an existing series (Series I, Series II, or Series III).
+- the Resource, or
+- Series I, Series II or Series III, which places the rows numbered 1 beside it as siblings.
 
 #### Approach 2: Three spreadsheets, three loads
 
-##### Overview of approach
+##### How it works
 
-Each place where records enter gets its own spreadsheet and its own load: Series IV at the Resource, Other letters at Series I, and Course evaluation and student responses at Series III. Every number in a sheet is relative to the place where that sheet is loaded, so the subseries in Loads 2 and 3 are numbered 2 and their files 3. The records land in their final positions and nothing is moved afterward.
+Each place where records enter gets its own spreadsheet and its own load: Series IV at the Resource, *Other letters* at Series I, and *Course evaluation and student responses* at Series III. Every number in a sheet is relative to the place where that sheet is loaded, so the subseries in Loads 2 and 3 are numbered 2 and their files 3. Each record goes straight into its final position.
 
 ##### Spreadsheet tasks
 
@@ -332,6 +338,6 @@ After Load 1, select Series I in the tree and load the second spreadsheet from t
 
 ##### Load location
 
-- (1) Load 1: the Resource, or an existing series (Series I, Series II, or Series III).
-- (2) Load 2: Series I.
-- (3) Load 3: Series III.
+- Load 1: the Resource, or Series I, Series II or Series III, which places Series IV beside it as a sibling.
+- Load 2: Series I.
+- Load 3: Series III.

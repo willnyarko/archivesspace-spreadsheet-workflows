@@ -1,6 +1,6 @@
 # Check a native CSV or EAD in oXygen
 
-Use this guide to inspect a native importer CSV, or an EAD2002 or EAD3 export, in the `aspace-native` oXygen project. **Validate spreadsheet** produces a report on the selected file. For a CSV, the report describes row problems in plain language before you try a load. For EAD, it lists what this route can read and any concerns about flattening it into a CSV. The check is optional.
+Use this guide to inspect a native importer CSV, or an EAD2002 or EAD3 export, in the `aspace-native` oXygen project. **Check against importer rules** produces a report on the selected file. For a CSV, the report describes row problems in plain language before you try a load. For EAD, it lists what this workflow can read and any concerns about flattening it into a CSV. The check is optional.
 
 ArchivesSpace **Only validate** is a different check: it tests whether a native CSV can load at the Resource and location you selected in ArchivesSpace. The oXygen report covers the file alone.
 
@@ -8,12 +8,12 @@ ArchivesSpace **Only validate** is a different check: it tests whether a native 
 
 1. Open the complete `aspace-native` oXygen project, as described in [Start with the ArchivesSpace native spreadsheet](initial-setup.md).
 2. Open the CSV or EAD file and add it to the Project panel if needed.
-3. In the Project panel, right-click the file and choose **Transform > Transform with…**. Choose **Validate spreadsheet**, then click **Apply selected scenarios**.
+3. In the Project panel, right-click the file and choose **Transform > Transform with…**. Choose **Check against importer rules**, then click **Apply selected scenarios**.
 4. Open `<source-name>-native-validation.xml` beside the input file.
 
 ## Read the report
 
-Confirm that `source` names the file you selected. For a CSV, compare `row-count` with the number of data rows you meant to check; for EAD, compare `components` with the components you expected. Then read `error-count`, `warning-count` and `info-count`, and the messages below them. CSV issues include a row number where one applies.
+The report is an XML file. Near the top, `source` gives the file checked; confirm it is the one you selected. For a CSV, compare `row-count` with the number of data rows you meant to check; for EAD, compare `components` with the components you expected. Then read `error-count`, `warning-count` and `info-count`, and the messages below them. CSV issues include a row number where one applies.
 
 | Input | What the report shows | Confirmed elsewhere |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Points to keep in mind:
 - Give each filled date group a date type. A blank date label defaults to creation during loading.
 - An information message reminds you that loading the same sheet twice adds a second set of archival objects.
 - After correcting a CSV error, run the check again on the corrected file.
-- **Generate PDF** and **Generate MARCXML** produce output even from a CSV with errors, so run **Validate spreadsheet** before an intended load.
+- **Generate PDF** and **Generate MARCXML** produce output even from a CSV with errors, so run **Check against importer rules** before an intended load.
 
 ## When a CSV will be loaded
 
@@ -36,4 +36,4 @@ Run ArchivesSpace **Only validate** on the exact CSV and loading location you in
 
 The [native spreadsheet guide](archivesspace-bulk-ao-import-field-guide.md) explains how the sheet's hierarchy relates to the location you select for the load.
 
-**Validate MARCXML** is a separate oXygen action for a MARCXML file. It checks the XML structure against the bundled MARCXML schema; the completeness of the catalog record is a matter for review.
+**Validate MARCXML against schema** is a separate oXygen action. It tests the structure of a MARCXML file against the bundled MARCXML schema; the completeness of the catalog record is a matter for review.

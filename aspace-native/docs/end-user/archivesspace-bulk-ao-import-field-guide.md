@@ -61,7 +61,7 @@ The [field inventory](../archivesspace-bulk-ao-import-fields.csv) lists all 152 
 | Language and extent | Use the language and script columns for the component. For a measured extent, enter both `number` and `extent_type`. |
 | Notes | Enter note text in its `n_` column, such as `n_scopecontent`. For a descriptive note such as scope and content, enter `1` in its matching `p_` column to publish it or `0` to keep it unpublished. In ArchivesSpace 3.3.1, an empty publish cell follows the archival object's setting. |
 | Identifiers | Leave `ref_id` blank so that ArchivesSpace assigns a new Ref ID. Use `unit_id` for a component identifier that should be visible in the description. |
-| Publication and restrictions | In the ArchivesSpace 3.3.1 native CSV loader, `1` sets the archival object's `publish` or `restrictions_flag` to true, and `0` sets it to false. Review those settings on the loaded record. |
+| Publication and restrictions | In the ArchivesSpace 3.3.1 native CSV loader, only `1` sets the archival object's `publish` or `restrictions_flag` to true; `0`, a blank cell or the word `true` sets it to false. Review those settings on the loaded record. |
 | People, families, corporate bodies, subjects and digital objects | Use the matching group of columns in the template, and check the linked records and descriptions after loading. |
 
 ## Validate, load and review

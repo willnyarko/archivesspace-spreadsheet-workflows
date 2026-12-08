@@ -1,20 +1,20 @@
 # Start with the ArchivesSpace native spreadsheet
 
-This route adds archival objects to an **existing ArchivesSpace Resource**. The native importer spreadsheet is the file ArchivesSpace loads, and the loading itself happens in ArchivesSpace. The oXygen project is optional: it can check a CSV, make a review PDF or draft MARCXML, and turn an EAD2002 or EAD3 export into a native CSV.
+This workflow adds archival objects to an **existing ArchivesSpace Resource**. The native importer spreadsheet is the file ArchivesSpace loads, and the loading itself happens in ArchivesSpace. The oXygen project is optional: it can check a CSV, make a review PDF or draft MARCXML, and turn an EAD2002 or EAD3 export into a native CSV.
 
 | If you have… | And want to… | Start with… |
 | --- | --- | --- |
-| A native importer CSV | Check rows before an intended load | [Checking a CSV or EAD](using-oxygen-for-validation.md) |
-| A native importer CSV or supported EAD export | See a review copy | [Generating a PDF](generating-pdf-from-a-collection.md) |
-| An EAD2002 or EAD3 export | Make a native importer CSV | [Generating a spreadsheet from EAD](generating-spreadsheet-from-ead.md) |
-| A native importer CSV or supported EAD export | Make a draft MARCXML record | [Generating MARCXML](generating-marcxml.md) |
-| A native importer spreadsheet ready for ArchivesSpace | Add archival objects | [Preparing and loading a native spreadsheet](archivesspace-bulk-ao-import-field-guide.md) |
+| A native importer CSV | Check rows before an intended load | [Check a native CSV or EAD in oXygen](using-oxygen-for-validation.md) |
+| A native importer CSV or supported EAD export | See a review copy | [Generate a review PDF from a native CSV or EAD](generating-pdf-from-a-collection.md) |
+| An EAD2002 or EAD3 export | Make a native importer CSV | [Make a native spreadsheet from EAD](generating-spreadsheet-from-ead.md) |
+| A native importer CSV or supported EAD export | Make a draft MARCXML record | [Generate draft MARCXML from a native CSV or EAD](generating-marcxml.md) |
+| A native importer spreadsheet ready for ArchivesSpace | Add archival objects | [Prepare and load a native spreadsheet](archivesspace-bulk-ao-import-field-guide.md) |
 
 ## Start a spreadsheet
 
-In the [native CSV template](../../templates/native-importer-template.csv), the codes and labels are in rows 1 and 2, and archival objects begin on row 3. In the [workbook template](../../templates/native-importer-template.xlsx), use the **Data** sheet: codes and labels are in rows 4 and 5, and the first data row is 6. In either template, leave column A empty on each data row.
+Start from the [native CSV template](../../templates/native-importer-template.csv) or the **Data** sheet of the [workbook template](../../templates/native-importer-template.xlsx), and leave column A empty on each data row. [Prepare and load a native spreadsheet](archivesspace-bulk-ao-import-field-guide.md) gives the header rows and the row where data begins in each template.
 
-For oXygen, save a separate UTF-8 CSV copy with the code row, label row and data. From the workbook, leave out its three introductory rows so that cell A1 begins with "ArchivesSpace field code". Keep the original workbook for direct loading or further editing. For the fields and loading steps, see [Preparing and loading a native spreadsheet](archivesspace-bulk-ao-import-field-guide.md).
+For oXygen, save a separate UTF-8 CSV copy with the code row, label row and data. From the workbook, leave out its three introductory rows so that cell A1 begins with "ArchivesSpace field code". Keep the original workbook for direct loading or further editing.
 
 ## Open the project
 

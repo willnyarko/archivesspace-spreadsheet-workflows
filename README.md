@@ -5,4 +5,4 @@ These oXygen packages are for staff at Yale who describe archival material in a 
 | Workflow | Start here | Getting it into ArchivesSpace |
 | --- | --- | --- |
 | Yale Custom 2.0 | [Start with a Yale Custom CSV](yale-custom/docs/end-user/initial-setup-for-oxygen.md) | Generate the EAD, review it, and import it. |
-| ArchivesSpace native | [Start with the native importer spreadsheet](aspace-native/README.md) | Load the spreadsheet at the intended place in an existing Resource. |
+| ArchivesSpace native | [Start with the native importer spreadsheet](aspace-native/docs/end-user/initial-setup.md) | Load the spreadsheet at the intended place in an existing Resource. |

@@ -10,7 +10,7 @@
                         <scenario-array>
                             <scenario>
                                 <field name="advancedOptionsMap"><null/></field>
-                                <field name="name"><String>Validate spreadsheet</String></field>
+                                <field name="name"><String>Check against importer rules</String></field>
                                 <field name="baseURL"><String></String></field>
                                 <field name="footerURL"><String></String></field>
                                 <field name="fOPMethod"><null/></field>
@@ -293,7 +293,7 @@
                                     <String>Validation_scenario</String>
                                 </field>
                                 <field name="name">
-                                    <String>Validate MARCXML</String>
+                                    <String>Validate MARCXML against schema</String>
                                 </field>
                             </validationScenario>
                         </validationScenario-array>
