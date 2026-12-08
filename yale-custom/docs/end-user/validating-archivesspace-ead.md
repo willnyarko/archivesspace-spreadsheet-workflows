@@ -6,4 +6,4 @@ Click any component with children to expand or collapse it. The tree matches the
 
 To review an import, expand the top-level components of the prepared EAD. If a child appears under the wrong parent, correct its Level number or the row order in the CSV, generate the EAD again, and preview it again.
 
-The two actions work as a pair. **Generate ArchivesSpace import EAD** runs the formal schema and local rule checks. **Preview finding aid tree**, run on the XML it produces, is where you decide whether the description and arrangement match the finding aid you intended.
+The two actions work as a pair. **Generate EAD for ArchivesSpace import** runs the formal schema and local rule checks. **Preview finding aid tree**, run on the XML it produces, is where you decide whether the description and arrangement match the finding aid you intended.

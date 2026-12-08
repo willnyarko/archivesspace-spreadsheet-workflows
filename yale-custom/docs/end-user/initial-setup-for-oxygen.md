@@ -12,9 +12,9 @@ Every action runs the same way. Open the input file in oXygen and add it to the 
 
 | Action | Select this input | What you get |
 | --- | --- | --- |
-| [Validate spreadsheet](validating-a-spreadsheet.md) | CSV or EAD | A report that opens in the browser |
+| [Check against Yale rules and ArchivesSpace limits](validating-a-spreadsheet.md) | CSV or EAD | A report that opens in the browser |
 | [Preview finding aid tree](validating-archivesspace-ead.md) | CSV or EAD | An expandable tree with its findings |
-| [Generate ArchivesSpace import EAD](generating-archivesspace-import-ead.md) | CSV | An import file and a report with a link to it |
+| [Generate EAD for ArchivesSpace import](generating-archivesspace-import-ead.md) | CSV | An import file and a report with a link to it |
 | [Generate spreadsheet from EAD](generating-spreadsheet-from-ead.md) | EAD | The full Yale Custom 2.0 CSV and a report |
 | [Generate PDF](generating-pdf.md) | CSV or EAD | A review copy |
 | [Generate MARCXML](generating-marcxml.md) | CSV or EAD | A draft collection catalog record and a report |
