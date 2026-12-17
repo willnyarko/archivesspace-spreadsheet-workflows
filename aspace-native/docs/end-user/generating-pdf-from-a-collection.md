@@ -15,4 +15,6 @@ When a sheet starts at hierarchy 2, the PDF begins with the children you entered
 
 Component access notes appear as written. In a native CSV, an explicit `1` in **Restrictions Apply** also adds a **Restricted** label.
 
+In a native CSV component title, `Review of <title>The Book</title>` prints as “Review of *The Book*.” Use `&amp;` for an ampersand in a marked title. If the field contains incomplete or unsupported markup, the PDF displays the original text so you can review it.
+
 For a CSV, the collection heading can be the call number or EAD ID, and the default collection values include "undated" and zero linear feet. An EAD export includes the Resource description itself. Check the title, extent and date before sharing the PDF.
