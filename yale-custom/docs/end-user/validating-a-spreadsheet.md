@@ -1,6 +1,6 @@
 # Check a Yale Custom 2.0 spreadsheet
 
-Check a sheet before you prepare it, while problems are still easy to find and correct. Select your saved Yale Custom 2.0 CSV and run **Check against Yale rules and ArchivesSpace limits**, then read the report that opens. Each finding about a cell gives its row and your label for the column. Findings about the header or the file refer to the part of the sheet to correct.
+Check a sheet before you prepare it, while problems are still easy to find and correct. Select your saved Yale Custom 2.0 CSV and run **Check against Yale rules and ArchivesSpace limits**, then read the report that opens. Open `<name>-validation.xml` beside the CSV and compare the `components` value on the opening `<validation-report>` tag with the number of components you intended to describe. Keep both header rows in the CSV. Each level `0` date row belongs to the preceding component and adds nothing to the count. Each finding about a cell gives its row and your label for the column. Findings about the header or the file refer to the part of the sheet to correct.
 
 | Marker | What to do |
 | --- | --- |
