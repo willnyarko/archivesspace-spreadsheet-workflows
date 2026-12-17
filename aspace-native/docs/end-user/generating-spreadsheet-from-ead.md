@@ -17,7 +17,7 @@ Compare the rows and their hierarchy with the original EAD. The template has lim
 - **Extents and containers.** Up to two measured extents and two container instances fit.
 - **Notes.** The access conditions column keeps the component's access notes in source order. Each other mapped note column holds the first note of its type, with its paragraphs joined as text.
 - **Access points and digital objects.** Access points go into the available slots, and the digital object columns hold one object per component. The local EAD report can flag extra digital objects and unsupported container types; compare the source for other omissions.
-- **Publication and restrictions.** Component publication is set to `false`. Mapped notes and digital objects have publication values when present, and unused publication cells may be blank. Access conditions, including notes such as "open for research", come from the EAD export. The ArchivesSpace **Restrictions Apply** checkbox is absent from the export, so `restrictions_flag` stays blank.
+- **Publication and restrictions.** Component publication is set to `false`. Mapped notes have `0` in their publish columns to keep them unpublished. Digital objects have publication values when present. Access conditions, including notes such as "open for research", come from the EAD export. The ArchivesSpace **Restrictions Apply** checkbox is absent from the export, so `restrictions_flag` stays blank.
 
 Use [Check a native CSV or EAD in oXygen](using-oxygen-for-validation.md) to read the local report on the EAD or on the resulting CSV. Each run of the scenario uses the same output filename, so keep a separate copy of any reviewed version you need.
 
