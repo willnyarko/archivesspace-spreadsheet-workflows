@@ -29,6 +29,8 @@ All seven date columns come in the starter for convenience, and you can remove a
 
 To give a component another date, insert a row directly below it, enter `0` under **Level number**, leave **Level type** blank, and fill in only the additional date. More date rows can follow before the next component. For the Resource's own date, use the **Collection** date columns.
 
+Use the optional **Date type** (`date_type`) column to mark a component date as `bulk` or `inclusive`. Each date has its own type. For example, a component can have an inclusive range of 1910–1940 and a level 0 row with `bulk` and a single **Year begin** of 1925. Leave **Year end** blank for that single year. Use **Collection date type** (`col_date_type`) for the collection's date. A blank or omitted type defaults to `inclusive`.
+
 ## Containers, extents, language and notes
 
 | What you want to describe | What to enter |
